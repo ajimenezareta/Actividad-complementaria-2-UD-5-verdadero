@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        body { background: #05080f; color: #00ff66; font-family: 'Share Tech Mono', monospace; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .dashboard { width: 95%; max-width: 900px; display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .card { background: rgba(30, 41, 59, 0.7); border: 1px solid #00ff66; padding: 25px; border-radius: 10px; text-align: center; box-shadow: 0 0 15px rgba(0,255,102,0.1); }
+        .btn-select { background: #00ff66; color: #05080f; border: none; padding: 15px; width: 100%; cursor: pointer; font-weight: bold; margin-top: 15px; text-transform: uppercase; }
+        .msg-box { margin-top: 20px; padding: 15px; border: 1px solid #00ff66; width: 80%; text-align: center; background: rgba(0,255,102,0.1); display: none; }
+    </style>
+</head>
+<body>
+    <h1>TERMINAL: C.I.N. v.2.0</h1>
+    <div id="stats">NIVEL: <span id="lvl">1</span>/10 | PUNTOS: <span id="score">0</span>/200</div>
+    <div class="dashboard" id="game"></div>
+    <div id="msg" class="msg-box"></div>
+    <script>
+        const stages = [
+            { a: { n: "Yogur Nat.", s: 3, g: 3, p: 4 }, b: { n: "Yogur Fresa", s: 15, g: 2, p: 2 }, ans: "A", j: "El azúcar añadido en el de fresa supera el umbral saludable." },
+            { a: { n: "Avena", s: 1, g: 6, p: 13 }, b: { n: "Cereal Choco", s: 25, g: 8, p: 5 }, ans: "A", j: "El perfil de la avena es superior en fibra y proteína." },
+            { a: { n: "Manzana", s: 10, g: 0, p: 0.5 }, b: { n: "Refresco", s: 22, g: 0, p: 0 }, ans: "A", j: "La fruta contiene fibra que modera la absorción del azúcar." },
+            { a: { n: "Pan Centeno", s: 2, g: 1, p: 9 }, b: { n: "Pan Blanco", s: 8, g: 4, p: 3 }, ans: "A", j: "El centeno tiene menor índice glucémico." },
+            { a: { n: "Garbanzos", s: 0, g: 3, p: 9 }, b: { n: "Maíz Frito", s: 2, g: 25, p: 3 }, ans: "A", j: "Diferencia masiva en grasas saturadas." },
+            { a: { n: "??? (Infiltrado A)", s: 5, g: 12, p: 10 }, b: { n: "??? (Infiltrado B)", s: 1, g: 2, p: 24 }, ans: "B", j: "El producto B es proteína pura (Atún) frente a producto graso." },
+            { a: { n: "??? (Infiltrado A)", s: 8, g: 15, p: 5 }, b: { n: "??? (Infiltrado B)", s: 3, g: 5, p: 12 }, ans: "B", j: "Menor carga grasa y mayor aporte proteico." },
+            { a: { n: "??? (Infiltrado A)", s: 12, g: 20, p: 4 }, b: { n: "??? (Infiltrado B)", s: 4, g: 8, p: 15 }, ans: "B", j: "El producto B tiene 3x menos grasa." },
+            { a: { n: "??? (Infiltrado A)", s: 10, g: 18, p: 6 }, b: { n: "??? (Infiltrado B)", s: 6, g: 12, p: 14 }, ans: "B", j: "El producto B es la opción más equilibrada." },
+            { a: { n: "??? (Infiltrado A)", s: 7, g: 22, p: 8 }, b: { n: "??? (Infiltrado B)", s: 5, g: 6, p: 20 }, ans: "B", j: "Duelo difícil: El producto B es la mejor opción proteica." }
+        ];
+        let current = 0, score = 0;
+        function load() {
+            const p = stages[current]; document.getElementById("lvl").innerText = current + 1;
+            document.getElementById("game").innerHTML = `
+                <div class="card"><h3>PRODUCTO A</h3><p>${p.a.n}</p><p>Azúcar: ${p.a.s}g | Grasa: ${p.a.g}g | Prot: ${p.a.p}g</p><button class="btn-select" onclick="check('A')">ANÁLISIS A</button></div>
+                <div class="card"><h3>PRODUCTO B</h3><p>${p.b.n}</p><p>Azúcar: ${p.b.s}g | Grasa: ${p.b.g}g | Prot: ${p.b.p}g</p><button class="btn-select" onclick="check('B')">ANÁLISIS B</button></div>`;
+        }
+        function check(c) {
+            const p = stages[current];
+            const msg = document.getElementById("msg");
+            if(c === p.ans) { score += 20; msg.innerHTML = "✅ DESENCRIPTADO: " + p.j; } 
+            else { msg.innerHTML = "❌ ERROR: " + p.j; }
+            msg.style.display = "block";
+            document.getElementById("score").innerText = score;
+            current++;
+            if(current < stages.length) { setTimeout(load, 2000); } else { alert("MISIÓN FINALIZADA. PUNTUACIÓN: " + score); location.reload(); }
+        }
+        load();
+    </script>
+</body>
+</html>
